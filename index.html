@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Desk · GTM decision simulator</title>
+    <meta
+      name="description"
+      content="Explore when to pitch more seats and when to fix onboarding first. An interactive GTM engineering project by Clément Garcia."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img src="mark.svg" alt="" width="34" height="34" />Signal Desk
+        </div>
+        <span class="by"
+          >by <a href="https://github.com/cgarcia4863">Clément Garcia</a></span
+        >
+        <div class="space"></div>
+        <button id="help">How it works</button
+        ><a class="code" href="https://github.com/cgarcia4863/signal-desk"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">
+            <i></i> GTM SIMULATOR &nbsp; / &nbsp; FICTIONAL DATA
+          </div>
+          <h1>Who needs attention?</h1>
+        </div>
+        <button class="outline" id="reset">↺ &nbsp; Reset demo</button>
+      </div>
+      <div id="totals"></div>
+      <div class="columns">
+        <section class="queue card">
+          <div class="bar">
+            <h2>Account queue</h2>
+            <button id="export" title="Download the current queue as CSV">
+              Export CSV ↓
+            </button>
+          </div>
+          <div id="filters" role="group" aria-label="Filter accounts"></div>
+          <div class="labels row">
+            <span>Account</span><span>Play</span><span>ARR</span>
+          </div>
+          <div id="list"></div>
+          <button id="compare"></button>
+        </section>
+        <section class="card detail" id="detail" aria-label="Selected account">
+          <div class="dark">
+            <div class="identity" id="identity"></div>
+            <div class="meterHead">
+              <span id="seatCount"></span><span id="util"></span>
+            </div>
+            <div id="meter" aria-hidden="true"></div>
+            <div id="legend"></div>
+          </div>
+          <div class="inside">
+            <div aria-live="polite" id="decision"></div>
+            <div class="bar lab">
+              <h2>Test a scenario</h2>
+              <button id="restore">Restore account</button>
+            </div>
+            <div id="controls">
+              <label
+                >Active seats <output id="activeOut" for="active"></output
+                ><input id="active" type="range" min="0" /></label
+              ><label
+                >Stuck invites <output id="stuckOut" for="stuck"></output
+                ><input id="stuck" type="range" min="0" /></label
+              ><label
+                >30-day growth <output id="growthOut" for="growth"></output
+                ><input id="growth" type="range" min="-20" max="50"
+              /></label>
+            </div>
+            <div class="actions">
+              <button id="resolve"></button
+              ><button id="brief" class="outline">View handoff ↗</button>
+            </div>
+            <div id="tip"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Interactive portfolio by
+        <a href="https://github.com/cgarcia4863">Clément Garcia</a> · No live
+        accounts, messages or billing changes.
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <form method="dialog">
+        <button aria-label="Close" class="close">×</button>
+      </form>
+      <h2 id="title"></h2>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
